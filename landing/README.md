@@ -1,10 +1,10 @@
-# Shortlist — validation landing page
+# CV Tweak — validation landing page
 
 A single-file landing page to test demand for the India resume-tailor **before**
 we build the app. Design: Hallmark "Coral" theme (warm, trustworthy). No fake
 reviews or invented stats — every claim is honest.
 
-**"Shortlist" is a working name.** Easy to change: find/replace it in `index.html`.
+**Product name: CV Tweak.** To change it later, find/replace it in `index.html`.
 
 ## Before it goes live — fill in 2 things
 
