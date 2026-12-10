@@ -7,9 +7,9 @@
 <meta name="description" content="See your resume go from rejected to shortlisted. CV Tweak tailors it to the exact job in 30 seconds so it beats the automated screen. Built for job seekers in India. Start free, then 49 rupees.">
 <meta property="og:title" content="CV Tweak — Get past the resume screen">
 <meta property="og:description" content="Watch a rejected resume become a shortlisted one. Tailored to the job in 30 seconds. Start free.">
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=clash-display@600,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;450;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   /* palette — warm paper, near-black ink, one electric accent */
@@ -20,19 +20,19 @@
   --ink-2: oklch(34% 0.012 50);
   --muted: oklch(52% 0.012 55);
   --rule: oklch(88% 0.01 70);
-  --accent: oklch(57% 0.185 273);
-  --accent-deep: oklch(49% 0.19 272);
-  --accent-wash: oklch(57% 0.185 273 / 0.13);
-  --accent-ink: oklch(36% 0.14 273);
+  --accent: oklch(46% 0.078 168);
+  --accent-deep: oklch(38% 0.07 168);
+  --accent-wash: oklch(46% 0.078 168 / 0.10);
+  --accent-ink: oklch(33% 0.065 168);
   --night: oklch(19% 0.016 55);
   --night-2: oklch(24% 0.018 55);
   --night-type: oklch(95% 0.01 80);
   --night-muted: oklch(72% 0.014 70);
   --good: oklch(62% 0.14 150);
-  --focus: oklch(55% 0.19 273);
+  --focus: oklch(46% 0.09 168);
 
-  --font-display: "Clash Display", "General Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
 
   --r-card: 18px; --r-sm: 12px; --r-pill: 999px;
@@ -60,7 +60,7 @@ body {
 body::after { content:""; position: fixed; inset: 0; background-image: var(--grain); opacity: .4; mix-blend-mode: multiply; pointer-events: none; z-index: 1; }
 
 .wrap { max-width: var(--measure); margin-inline: auto; padding-inline: 24px; position: relative; z-index: 2; }
-h1,h2,h3,h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.02; margin: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1,h2,h3,h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.012em; line-height: 1.02; margin: 0; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 p { margin: 0; }
 a { color: inherit; text-decoration: none; }
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
@@ -71,10 +71,12 @@ a { color: inherit; text-decoration: none; }
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; height: 52px; padding-inline: 26px; border-radius: var(--r-pill); font-family: var(--font-body); font-weight: 600; font-size: 16px; border: 0; cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .2s; will-change: transform; }
 .btn-primary { background: var(--ink); color: var(--paper); box-shadow: var(--shadow-sm); }
 .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
-.btn-accent { background: var(--accent); color: oklch(99% 0 0); box-shadow: 0 8px 20px -6px var(--accent); }
+.btn-accent { background: var(--accent); color: oklch(99% 0 0); box-shadow: var(--shadow-sm); }
 .btn-accent:hover { transform: translateY(-2px); background: var(--accent-deep); }
 .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--rule); }
 .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+.btn-light { background: var(--paper); color: var(--ink); box-shadow: var(--shadow-sm); }
+.btn-light:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
 .btn-lg { height: 58px; padding-inline: 32px; font-size: 17px; }
 :where(a,button,input,summary,[tabindex]):focus-visible { outline: 2.5px solid var(--focus); outline-offset: 3px; border-radius: 10px; }
 @media (prefers-reduced-motion: reduce){ .btn { transition: none; } .btn:hover { transform: none; } }
@@ -103,8 +105,8 @@ header.nav .bar { max-width: var(--measure); margin: 14px auto 0; margin-inline:
 .hero { padding-top: 74px; padding-bottom: 40px; position: relative; }
 .hero::before { content:""; position:absolute; inset: -10% 0 auto; height: 620px; background: radial-gradient(60% 70% at 72% 18%, var(--accent-wash) 0%, transparent 60%); pointer-events:none; z-index:0; }
 .hero .wrap { display:grid; grid-template-columns: minmax(0,1.02fr) minmax(0,.98fr); gap: 60px; align-items:center; }
-.hero h1 { font-size: clamp(44px, 6.6vw, 86px); font-weight: 700; line-height: 0.96; letter-spacing: -0.035em; }
-.hero h1 .em { color: var(--accent); }
+.hero h1 { font-size: clamp(44px, 6.4vw, 84px); font-weight: 500; line-height: 1.0; letter-spacing: -0.015em; }
+.hero h1 .em { color: var(--accent); font-style: italic; font-weight: 600; }
 .hero .sub { margin-top: 24px; font-size: clamp(18px, 2vw, 21px); color: var(--ink-2); max-width: 30ch; }
 .hero .cta { display:flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
 .hero .microcopy { margin-top: 20px; font-size: 14px; color: var(--muted); display:flex; align-items:center; gap: 10px; }
@@ -129,7 +131,7 @@ header.nav .bar { max-width: var(--measure); margin: 14px auto 0; margin-inline:
 .ring .meter { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 1.3s var(--ease); }
 .ring .val { position:absolute; inset:0; display:grid; place-items:center; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 500; }
 .demo-chips { display:flex; flex-wrap:wrap; gap: 8px; margin: 4px 0 18px; }
-.chip { font-family: var(--font-mono); font-size: 12px; padding: 6px 11px; border-radius: var(--r-pill); background: var(--accent-wash); color: var(--accent-ink); opacity: 0; transform: translateY(6px) scale(.96); transition: opacity .4s var(--ease), transform .4s var(--ease); }
+.chip { font-family: var(--font-mono); font-size: 12px; padding: 5px 11px; border-radius: var(--r-pill); background: var(--paper-2); color: var(--ink-2); border: 1px solid var(--rule); opacity: 0; transform: translateY(6px) scale(.96); transition: opacity .4s var(--ease), transform .4s var(--ease); }
 .chip.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce){ .chip { opacity:1; transform:none; } }
 .demo-lines { display:grid; gap: 11px; }
@@ -159,7 +161,7 @@ header.nav .bar { max-width: var(--measure); margin: 14px auto 0; margin-inline:
 /* ---------- SECTIONS ---------- */
 section { padding-block: 100px; position: relative; }
 .head { max-width: 42ch; margin-bottom: 52px; }
-.head h2 { font-size: clamp(32px, 4.6vw, 54px); font-weight: 700; letter-spacing: -0.03em; margin-top: 16px; }
+.head h2 { font-size: clamp(32px, 4.6vw, 54px); font-weight: 500; letter-spacing: -0.012em; margin-top: 16px; }
 .head p { margin-top: 18px; font-size: 19px; color: var(--muted); }
 .head.center { margin-inline:auto; text-align:center; }
 
@@ -173,7 +175,7 @@ section { padding-block: 100px; position: relative; }
 .cmp-badge { display:inline-flex; align-items:center; gap:9px; font-family: var(--font-mono); font-size: 12.5px; letter-spacing:.03em; text-transform:uppercase; padding: 7px 13px; border-radius: var(--r-pill); margin-bottom: 22px; }
 .cmp-before .cmp-badge { background: oklch(70% 0.02 50 / .5); color: var(--ink-2); }
 .cmp-after .cmp-badge { background: var(--accent); color: oklch(99% 0 0); }
-.cmp-role { font-family: var(--font-display); font-weight: 600; font-size: clamp(19px,2.4vw,24px); }
+.cmp-role { font-family: var(--font-display); font-weight: 500; font-size: clamp(19px,2.4vw,24px); }
 .cmp-score { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: clamp(40px,6vw,60px); font-weight:500; letter-spacing:-.03em; margin: 8px 0 24px; }
 .cmp-before .cmp-score { color: var(--muted); }
 .cmp-after .cmp-score { color: var(--accent-deep); }
@@ -248,7 +250,7 @@ section { padding-block: 100px; position: relative; }
 .final { text-align:center; }
 .final-card { max-width: 720px; margin-inline:auto; background: oklch(99.5% 0.003 85); border:1px solid var(--rule); border-radius: 28px; box-shadow: var(--shadow-lg); padding: clamp(36px,5vw,64px); position: relative; overflow:hidden; }
 .final-card::before { content:""; position:absolute; top:-40%; left:50%; transform:translateX(-50%); width: 120%; height: 100%; background: radial-gradient(circle, var(--accent-wash) 0, transparent 60%); pointer-events:none; }
-.final-card h2 { font-size: clamp(32px,5vw,52px); font-weight:700; letter-spacing:-.03em; position:relative; }
+.final-card h2 { font-size: clamp(32px,5vw,52px); font-weight:500; letter-spacing:-.012em; position:relative; }
 .final-card p { margin-top: 16px; color: var(--muted); font-size: 18px; position:relative; }
 .form { display:flex; gap: 12px; margin-top: 32px; flex-wrap:wrap; justify-content:center; position:relative; }
 .form input { flex: 1 1 280px; height: 58px; padding-inline: 20px; border-radius: var(--r-pill); border: 1.5px solid var(--rule); background: var(--paper); font: inherit; font-size: 16px; color: var(--ink); }
@@ -294,7 +296,7 @@ footer .copy { font-size: 13px; color: var(--muted); max-width: 42ch; }
         <h1 class="reveal" data-d="1">Go from rejected to <span class="em">shortlisted.</span></h1>
         <p class="sub reveal" data-d="2">Your resume is screened by software before a human ever sees it. CV Tweak rewrites it to fit the exact job, in 30 seconds.</p>
         <div class="cta reveal" data-d="3">
-          <a href="#start" class="btn btn-accent btn-lg">Check my resume free</a>
+          <a href="#start" class="btn btn-primary btn-lg">Check my resume free</a>
           <a href="#demo" class="btn btn-ghost btn-lg">See it work</a>
         </div>
         <p class="microcopy reveal" data-d="4"><span class="dot"></span> Free score first. No account, no card. Then 49 rupees.</p>
@@ -429,7 +431,7 @@ footer .copy { font-size: 13px; color: var(--muted); max-width: 42ch; }
             <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> 49 rupees for one rewrite, or 149 for five</li>
             <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Not useful? We refund it, no questions</li>
           </ul>
-          <a href="#start" class="btn btn-accent btn-lg">Start with a free score</a>
+          <a href="#start" class="btn btn-light btn-lg">Start with a free score</a>
         </div>
       </div>
     </div>
@@ -458,7 +460,7 @@ footer .copy { font-size: 13px; color: var(--muted); max-width: 42ch; }
         <form class="form" action="https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID" method="POST">
           <label class="sr" for="email">Your email</label>
           <input id="email" type="email" name="email" placeholder="you@email.com" required autocomplete="email">
-          <button type="submit" class="btn btn-accent btn-lg">Get my free check</button>
+          <button type="submit" class="btn btn-primary btn-lg">Get my free check</button>
         </form>
         <p class="or">or</p>
         <!-- REPLACE 91XXXXXXXXXX with your WhatsApp number in international format -->
