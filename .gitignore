@@ -5,3 +5,6 @@ __pycache__/
 .DS_Store
 .env
 .claude/settings.local.json
+
+# Hallmark skill run cache (generated)
+.hallmark/
