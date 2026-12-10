@@ -23,14 +23,17 @@ Standing instructions for Claude in this repo. These override default behavior.
 - Keep scope lean (see the `ponytail` skill): the smallest change that fully
   solves the task. No over-engineering, no premature scale.
 
-## Workflow rule: PR + merge gate
+## Workflow rule: preview + PR + merge gate
 
 On every **significant** update or change:
 
 1. Commit and push to the working branch.
-2. **Stop and ask the user: "Open PR and merge it?"**
-3. Open the PR and merge it **only after the user explicitly approves.** Never
+2. **Show the user a preview** of the change (send the rendered file with
+   `SendUserFile`, a screenshot, or a live/deployed link — whatever lets them
+   actually see it). Never report a visual/UI change as done without a preview.
+3. **Stop and ask the user: "Open PR and merge it?"**
+4. Open the PR and merge it **only after the user explicitly approves.** Never
    open or merge a PR on your own initiative.
 
 Routine work (reading, searching, analysis, trivial fixes) does not trigger
-the prompt. When unsure whether a change is significant, ask.
+these steps. When unsure whether a change is significant, ask.
