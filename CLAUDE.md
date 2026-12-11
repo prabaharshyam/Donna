@@ -37,3 +37,10 @@ On every **significant** update or change:
 
 Routine work (reading, searching, analysis, trivial fixes) does not trigger
 these steps. When unsure whether a change is significant, ask.
+
+## Handover document
+
+- The product (CV Tweak) lives in GitHub `prabaharshyam/App1`. **Read its
+  `HANDOVER.md` first** in every new chat or account (clone App1 if needed).
+- **Update App1's `HANDOVER.md` in every PR**, so the work can always be picked up
+  where it was left.
